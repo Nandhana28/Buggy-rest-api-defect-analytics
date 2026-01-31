@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defect Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Defect Analytics Dashboard</h1>
+            <p>Backend: <span id="backendStatus">Connecting...</span></p>
+        </header>
+
+        <main>
+            <section class="stats">
+                <div class="stat">
+                    <h3>Total Defects</h3>
+                    <p class="value" id="totalDefects">0</p>
+                </div>
+                <div class="stat">
+                    <h3>Critical Issues</h3>
+                    <p class="value" id="criticalCount">0</p>
+                </div>
+                <div class="stat">
+                    <h3>High Risk Modules</h3>
+                    <p class="value" id="highRiskCount">0</p>
+                </div>
+                <div class="stat">
+                    <h3>Model Accuracy</h3>
+                    <p class="value" id="accuracy">0%</p>
+                </div>
+            </section>
+
+            <section class="charts">
+                <div class="chart">
+                    <h2>Defects by Module</h2>
+                    <div id="moduleChart" class="chartContent"></div>
+                </div>
+
+                <div class="chart">
+                    <h2>Severity Distribution</h2>
+                    <div id="severityChart" class="chartContent"></div>
+                </div>
+
+                <div class="chart">
+                    <h2>Bug Types</h2>
+                    <div id="typeChart" class="chartContent"></div>
+                </div>
+            </section>
+
+            <section class="modelMetrics">
+                <h2>ML Model Evaluation</h2>
+                <div id="modelMetrics" class="metricsContent"></div>
+            </section>
+
+            <section class="riskModules">
+                <h2>High-Risk Modules</h2>
+                <div id="riskList" class="riskContent"></div>
+            </section>
+
+            <section class="defectsTable">
+                <h2>Recent Defects</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Module</th>
+                            <th>Type</th>
+                            <th>Severity</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="defectsBody">
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="actions">
+                <button onclick="loadData()" class="btn">Refresh Data</button>
+                <button onclick="downloadCSV()" class="btn">Download CSV</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Defect Analytics System | Connected to Backend API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

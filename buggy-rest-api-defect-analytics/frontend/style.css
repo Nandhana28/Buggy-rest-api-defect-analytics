@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: #000;
+    padding: 30px;
+    border-bottom: 2px solid #333;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2em;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #999;
+    font-size: 0.95em;
+}
+
+#backendStatus {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+#backendStatus.offline {
+    color: #f44336;
+}
+
+main {
+    margin-bottom: 40px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.stat h3 {
+    color: #999;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.stat .value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.chart {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.chart h2 {
+    font-size: 1.2em;
+    color: #fff;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.chartContent {
+    min-height: 200px;
+}
+
+.chartBar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.barLabel {
+    min-width: 70px;
+    font-weight: 600;
+    color: #e0e0e0;
+    font-size: 0.9em;
+}
+
+.barContainer {
+    flex: 1;
+    height: 25px;
+    background: #333;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #666;
+    transition: width 0.3s ease;
+}
+
+.barValue {
+    min-width: 35px;
+    text-align: right;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+.pieItem {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.pieColor {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.pieLabel {
+    flex: 1;
+    color: #e0e0e0;
+    font-size: 0.9em;
+}
+
+.modelMetrics {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    margin-bottom: 40px;
+}
+
+.modelMetrics h2 {
+    font-size: 1.2em;
+    color: #fff;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.metricsContent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.metricRow {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metricRow span {
+    color: #999;
+    font-size: 0.9em;
+}
+
+.metricRow strong {
+    color: #fff;
+    font-size: 1.1em;
+}
+
+.riskModules {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    margin-bottom: 40px;
+}
+
+.riskModules h2 {
+    font-size: 1.2em;
+    color: #fff;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.riskContent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.riskItem {
+    background: #1a1a1a;
+    padding: 15px;
+    border-left: 3px solid #666;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.riskItem.high {
+    border-left-color: #f44336;
+}
+
+.riskItem.medium {
+    border-left-color: #ff9800;
+}
+
+.riskItem.low {
+    border-left-color: #4CAF50;
+}
+
+.riskItem strong {
+    color: #fff;
+    font-size: 1em;
+}
+
+.riskItem p {
+    color: #999;
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+.riskScore {
+    background: #333;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.defectsTable {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    margin-bottom: 40px;
+    overflow-x: auto;
+}
+
+.defectsTable h2 {
+    font-size: 1.2em;
+    color: #fff;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background: #1a1a1a;
+}
+
+table th {
+    padding: 12px;
+    text-align: left;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 1px solid #333;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: #e0e0e0;
+}
+
+table tbody tr:hover {
+    background: #2a2a2a;
+}
+
+.severity-critical {
+    color: #f44336;
+    font-weight: bold;
+}
+
+.severity-major {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.severity-minor {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.btn {
+    padding: 10px 25px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #444;
+    border-color: #666;
+}
+
+footer {
+    background: #000;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    border-top: 2px solid #333;
+    font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .riskContent {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 0.9em;
+    }
+
+    table th,
+    table td {
+        padding: 8px;
+    }
+}
